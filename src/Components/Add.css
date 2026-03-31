@@ -1,0 +1,83 @@
+body {
+  font-family: Arial, sans-serif;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  color: white;
+}
+
+.container {
+  background: rgb(75, 104, 79);
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.radio-card {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border: 2px solid blue;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  position: relative;
+}
+
+.radio-card:hover {
+  background: black;
+}
+
+.radio-card input {
+  display: none;
+}
+
+.custom-radio {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #999;
+  border-radius: 50%;
+  margin-right: 15px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.custom-radio::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: #667eea;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: 0.3s;
+}
+
+/* Checked State */
+.radio-card input:checked + .custom-radio {
+  border-color: #667eea;
+}
+
+.radio-card input:checked + .custom-radio::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.radio-card input:checked ~ .content h3 {
+  color: #667eea;
+}
+
+.radio-card input:checked ~ .content p {
+  font-weight: bold;
+}
